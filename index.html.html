@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cami 💚</title>
+
+<style>
+body{
+  margin:0;
+  font-family:monospace;
+  background:#87ceeb;
+  overflow:hidden;
+}
+
+/* ================= SECCIONES ================= */
+.section{
+  height:100vh;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+.section.active{ display:flex; }
+
+/* ================= BLOQUES ================= */
+.mc-box{
+  background:#c6c6c6;
+  border:6px solid #555;
+  box-shadow: inset -6px -6px 0 #9a9a9a, inset 6px 6px 0 #e0e0e0;
+  padding:26px;
+  max-width:90vw;
+  font-size:clamp(18px,4vw,28px);
+  line-height:1.6;
+}
+
+.hud{
+  font-size:14px;
+  color:#0f0;
+  background:#000;
+  padding:6px 10px;
+  margin-bottom:14px;
+  border:2px solid #0f0;
+}
+
+/* ================= BOTONES ================= */
+.btn{
+  margin-top:28px;
+  padding:18px 36px;
+  font-size:22px;
+  background:#4caf50;
+  color:#fff;
+  border:4px solid #2e7d32;
+  cursor:pointer;
+}
+
+/* ================= CUENTA REGRESIVA ================= */
+#countdown{
+  font-size:80px;
+  color:#fff;
+  text-shadow:4px 4px 0 #000;
+  display:none;
+}
+
+/* ================= PARTÍCULAS ================= */
+.pixel{
+  position:fixed;
+  width:10px;
+  height:10px;
+  animation:rise 5s linear forwards;
+}
+@keyframes rise{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* ================= LOGROS ================= */
+.achievement{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#222;
+  color:#0f0;
+  padding:14px;
+  border:3px solid #0f0;
+  animation:slide 4s forwards;
+}
+@keyframes slide{
+  0%{transform:translateX(120%)}
+  10%,90%{transform:translateX(0)}
+  100%{transform:translateX(120%)}
+}
+
+/* ================= FINAL ================= */
+#finalScreen{
+  position:fixed;
+  inset:0;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#5a4fcf;
+}
+
+.finalBox{
+  background:#c6c6c6;
+  border:6px solid #555;
+  padding:22px;
+  max-width:90vw;
+  font-size:clamp(18px,4vw,26px);
+}
+
+.happy{
+  margin-top:30px;
+  font-size:clamp(36px,8vw,56px);
+  color:#fff;
+  text-shadow:4px 4px 0 #000;
+}
+
+/* BURBUJAS */
+.bubble{
+  position:fixed;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:rgba(255,255,255,.6);
+  animation:float 6s linear forwards;
+  z-index:1;
+}
+@keyframes float{
+  to{transform:translateY(-120vh) scale(1.5);opacity:0}
+}
+
+/* EXPLOSIONES */
+.explosion{
+  position:fixed;
+  width:8px;
+  height:8px;
+  animation:boom 1.2s ease-out forwards;
+}
+@keyframes boom{
+  to{
+    transform:translate(var(--x),var(--y)) scale(1.4);
+    opacity:0;
+  }
+}
+
+/* TEMBLOR */
+@keyframes shake{
+  0%{transform:translate(0)}
+  25%{transform:translate(4px,4px)}
+  50%{transform:translate(-4px,4px)}
+  75%{transform:translate(4px,-4px)}
+  100%{transform:translate(0)}
+}
+.shake{
+  animation:shake .4s;
+}
+
+.fadeIn{
+  animation:fade 1.2s ease forwards;
+}
+@keyframes fade{
+  from{opacity:0; transform:scale(.9)}
+  to{opacity:1; transform:scale(1)}
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- PARTE 1 -->
+<section class="section active" id="s1">
+  <div class="mc-box">
+    <div class="hud">Despidiendo 2025...</div>
+    Mundo cargado<br>
+    Jugadores: Cami & Joe<br>
+    Modo: Supervivencia<br><br>
+    ¿Lista para avanzar?
+  </div>
+  <button class="btn" id="startBtn">AVANZAR</button>
+  <div id="countdown">3</div>
+</section>
+
+<!-- PARTE 2 (TU CONTENIDO) -->
+<section class="section" id="s2">
+  <div class="mc-box">
+    <div class="hud">Creando mundo...</div>
+    <strong>Mundo:</strong> Nuevo Mundo 2026 ⭐<br>
+    <strong>Dificultad:</strong> Difícil<br><br>
+    Pasamos niveles complicados.<br>
+    Perdimos corazones.<br>
+    Pero nunca faltó amor para salir adelante y enfrentar las adversidades.<br><br>
+En este nuevo capítulo tenemos la ventaja de todo lo vivido:<br>
+aprendimos de lo difícil para no repetir,<br>
+para crecer como personas<br>
+y cuidar nuestra felicidad, tranquilidad y amor.<br><br>
+<strong>Hagamos de este un año exitoso, lleno de amor y salud 🤍</strong>
+
+  </div>
+  <button class="btn" id="toFinal">CONTINUAR</button>
+</section>
+
+<!-- PARTE 3 -->
+<div id="finalScreen">
+  <div class="finalBox" id="finalMessage">
+    Tocá la pantalla para explorar 💚
+  </div>
+  <div class="happy">¡FELIZ AÑO NUEVO!</div>
+</div>
+
+<script>
+const s1=document.getElementById("s1");
+const s2=document.getElementById("s2");
+const final=document.getElementById("finalScreen");
+const cd=document.getElementById("countdown");
+
+function pixel(){
+  const p=document.createElement("div");
+  p.className="pixel";
+  p.style.left=Math.random()*100+"vw";
+  p.style.bottom="-10px";
+  p.style.background=["#fff","#4caf50","#ff5","#f48fb1"][Math.floor(Math.random()*4)];
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),5000);
+}
+
+setInterval(pixel,300);
+
+document.getElementById("startBtn").onclick=()=>{
+  cd.style.display="block";
+  let n=3;
+  cd.innerText=n;
+  const i=setInterval(()=>{
+    n--;
+    cd.innerText=n;
+    if(n===0){
+      clearInterval(i);
+      s1.classList.remove("active");
+      s2.classList.add("active");
+    }
+  },800);
+};
+
+document.getElementById("toFinal").onclick=()=>{
+  s2.style.display="none";
+  final.style.display="flex";
+  unlock("Logro desbloqueado: Amor Incondicional");
+};
+
+function unlock(text){
+  const a=document.createElement("div");
+  a.className="achievement";
+  a.innerText=text;
+  document.body.appendChild(a);
+  setTimeout(()=>a.remove(),4000);
+}
+
+final.onclick=()=>{
+  unlock("Nuevo mundo creado");
+  document.getElementById("finalMessage").innerHTML=`
+  Inventario:<br>
+  ❤ Amor infinito<br>
+  🧱 Paciencia<br>
+  🌱 Aprendizajes<br><br>
+  Sigamos construyendo juntos.
+  `;
+};
+
+const sXP = new Audio("https://assets.mixkit.co/active_storage/sfx/2570/2570-preview.mp3");
+const sPop = new Audio("https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3");
+const sLevel = new Audio("https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3");
+
+function bubble(){
+  const b=document.createElement("div");
+  b.className="bubble";
+  b.style.left=Math.random()*100+"vw";
+  b.style.bottom="-20px";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),6000);
+}
+
+function explosion(x,y){
+  sPop.play();
+  for(let i=0;i<90;i++){
+    const e=document.createElement("div");
+    e.className="explosion";
+    e.style.left=x+"px";
+    e.style.top=y+"px";
+    e.style.background=["#fff","#ff0","#4caf50","#f48fb1","#00e5ff"][Math.floor(Math.random()*5)];
+    e.style.setProperty("--x",(Math.random()*500-250)+"px");
+    e.style.setProperty("--y",(Math.random()*500-250)+"px");
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),1200);
+  }
+  document.body.classList.add("shake");
+  setTimeout(()=>document.body.classList.remove("shake"),400);
+}
+
+setInterval(()=>{
+  if(final.style.display==="flex"){
+    bubble();
+  }
+},180);
+
+function mostrarLogro(){
+  const msg = document.getElementById("finalMessage");
+  msg.classList.remove("fadeIn");
+  void msg.offsetWidth;
+  msg.classList.add("fadeIn");
+
+  msg.innerHTML = `
+  🏆 LOGRO DESBLOQUEADO 🏆<br><br>
+
+  Jugadora: <strong>Cami</strong><br>
+  Mundo completado: <strong>Nuevo Mundo 2026</strong><br><br>
+
+  Gracias por ser mi hogar,<br>
+  mi equipo y mi lugar seguro.<br>
+  Gracias por elegir seguir,<br>
+  incluso cuando el modo fue difícil.<br><br>
+
+  <strong>Te amo 🤍</strong><br><br>
+
+  <em>(tocá la pantalla para revivir este momento)</em>
+  `;
+}
+
+let clicks = 0;
+let logroDesbloqueado = false;
+
+final.addEventListener("click",(e)=>{
+  explosion(e.clientX, e.clientY);
+  sXP.play();
+
+  if(!logroDesbloqueado){
+    clicks++;
+    if(clicks >= 3){
+      logroDesbloqueado = true;
+      sLevel.play();
+      mostrarLogro();
+    }
+  } else {
+    mostrarLogro();
+  }
+});
+
+
+</script>
+
+</body>
+</html>
